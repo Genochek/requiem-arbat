@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4ead9">
+  <meta name="description" content="Урок литературы: «Реквием» Анны Ахматовой и «Дети Арбата» Анатолия Рыбакова. Два голоса об одной эпохе.">
+  <title>Два голоса · «Реквием» и «Дети Арбата»</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241d29'/%3E%3Ccircle cx='24' cy='32' r='11' fill='%23e9c98f'/%3E%3Ccircle cx='42' cy='32' r='11' fill='%23b8322a'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-hXItMx8z.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-ChvF5z9S.css">
+</head>
+<body data-world="mix">
+
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="roughen" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="2" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <symbol id="i-arr" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-ortho" viewBox="0 0 24 24">
+        <path d="M12 2v20M7 6h10M9 6v4M15 6v4M5 10h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8.5 15.5L12 19l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="bg" aria-hidden="true"><canvas id="bg-canvas"></canvas></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ───────────── TOP BAR ───────────── -->
+  <header class="topbar" id="topbar">
+    <div class="tb-right">
+      <div class="tb-progress" aria-hidden="true"><i id="tbBar"></i></div>
+      <span class="tb-count" id="tbCount" aria-hidden="true">01 / 14</span>
+      <button class="btn-menu" id="menuBtn" aria-expanded="false" aria-controls="menu">
+        <span class="btn-menu__txt">Меню</span>
+        <span class="btn-menu__ico" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ───────────── MENU ───────────── -->
+  <nav class="menu" id="menu" aria-hidden="true" aria-label="Слайды презентации">
+    <div class="menu__scrim" data-menu-close></div>
+    <div class="menu__panel" role="dialog" aria-modal="true" aria-label="Содержание">
+      <div class="menu__head">
+        <div class="menu__title">Содержание</div>
+        <button class="menu__close" data-menu-close aria-label="Закрыть меню"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="menu__grid" id="menuList"></div>
+    </div>
+  </nav>
+
+  <main id="stage">
+
+    <!-- ═════════ 1 · ТИТУЛ ═════════ -->
+    <section class="slide slide--title" id="s1" data-world="mix" data-name="Титул" data-section="Вступление" aria-label="Слайд 1: Титул">
+      <div class="t-bg" aria-hidden="true">
+        <div class="t-wash"></div>
+        <div class="t-slab"></div>
+        <div class="t-slab t-slab--teal"></div>
+        <div class="t-disc"></div>
+        <div class="t-orbit orbit"></div>
+        <div class="t-orbit t-orbit--2 orbit"></div>
+        <div class="ghost t-ghost t-ghost--l">Реквием</div>
+        <div class="ghost t-ghost t-ghost--r">Арбат</div>
+      </div>
+
+      <div class="t-fig t-fig--req" data-amb="float" aria-hidden="false">
+        <div class="t-glow" aria-hidden="true"></div>
+        <img src="./img/cut/ahmatova.webp" alt="Анна Ахматова с тонкой свечой и узелком передач" fetchpriority="high">
+      </div>
+      <div class="t-fig t-fig--arb" data-amb="float" aria-hidden="false">
+        <img src="./img/cut/sasha.webp" alt="Саша Панкратов в кепке с планшетом через плечо" fetchpriority="high">
+      </div>
+
+      <div class="t-inner">
+        <div class="t-top" data-in="down">
+          <span class="pill pill--fill">Урок литературы</span>
+          <span class="pill pill--line">Два произведения · одна эпоха</span>
+        </div>
+
+        <h1 class="t-title" aria-label="Два голоса">
+          <span class="t-title__l t-title__l--out" data-in="title">Два</span>
+          <span class="t-title__l t-title__l--fill" data-in="title">голоса</span>
+        </h1>
+
+        <p class="t-sub" data-in>Поэма Анны Ахматовой «Реквием» и роман Анатолия Рыбакова «Дети Арбата»: два способа сохранить память о 1930-х.</p>
+
+        <div class="t-works" data-in>
+          <button class="t-work t-work--req" data-goto="2">
+            <span class="t-work__dot" aria-hidden="true"></span>
+            <span class="t-work__col">
+              <span class="t-work__name">Реквием</span>
+              <span class="t-work__meta">Анна Ахматова · поэма · 1935–1940</span>
+            </span>
+            <svg class="ic t-work__ic"><use href="#i-arr"/></svg>
+          </button>
+          <button class="t-work t-work--arb" data-goto="8">
+            <span class="t-work__dot" aria-hidden="true"></span>
+            <span class="t-work__col">
+              <span class="t-work__name">Дети Арбата</span>
+              <span class="t-work__meta">Анатолий Рыбаков · роман · 1933–1934</span>
+            </span>
+            <svg class="ic t-work__ic"><use href="#i-arr"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 2 · РЕКВИЕМ · БИОГРАФИЯ ═════════ -->
+    <section class="slide slide--bio" id="s2" data-world="req" data-name="Ахматова · Биография" data-section="Реквием" aria-label="Слайд 2: Ахматова, биография">
+      <div class="ghost s-ghost" aria-hidden="true">Ахматова</div>
+      <div class="wrap bio-grid">
+        <figure class="scene scene--portrait" data-scene data-particles="dust" data-parallax>
+          <div class="scene__bg"><img src="./img/bg-akhmatova.webp" alt="Светлая комната с окном, шторой и стульями"></div>
+          <div class="scene__beam" aria-hidden="true"></div>
+          <div class="scene__cutwrap" style="--cut-h:98%; left:44%; aspect-ratio:931/1114;">
+            <div class="scene__glow" style="left:30.3%; top:31.9%" aria-hidden="true"></div>
+            <img class="scene__cut" src="./img/cut/ahmatova.webp" alt="Анна Ахматова с тонкой свечой и узелком передач">
+          </div>
+          <span class="sticker sticker--tl" data-float>Псевдоним · фамилия бабушки</span>
+          <span class="tag tag--br">Анна Горенко → Анна Ахматова</span>
+          <canvas class="scene__fx" aria-hidden="true"></canvas>
+          <div class="scene__vig" aria-hidden="true"></div>
+        </figure>
+
+        <div class="bio-col">
+          <header class="s-head" data-in>
+            <div class="s-kicker"><span class="s-work">Реквием</span><span class="s-no">01</span><span class="s-of">/ 06</span><span class="s-label">Биография</span></div>
+            <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </header>
+          <h2 class="s-title" data-in><span class="s-title__name">Анна Ахматова</span><span class="s-title__years">1889 — 1966</span></h2>
+          <p class="lead" data-in>Поэму, которая сделала её голосом целого поколения, Ахматова писала в тюремных очередях. За плечами уже были слава, расстрел мужа и годы молчания.</p>
+          <ol class="tl" data-in>
+            <li class="tl__i"><span class="tl__y">1889</span><p>Родилась под Одессой, детство прошло в Царском Селе. Настоящая фамилия — Горенко, Ахматова — псевдоним.</p></li>
+            <li class="tl__i"><span class="tl__y">1910–1912</span><p>Брак с Николаем Гумилёвым. «Цех поэтов», акмеизм, рождение сына Льва.</p></li>
+            <li class="tl__i"><span class="tl__y">1914</span><p>Сборник «Чётки» приносит всероссийскую славу.</p></li>
+            <li class="tl__i"><span class="tl__y">1921</span><p>Расстрелян Гумилёв. С середины 1920-х её почти не печатают.</p></li>
+            <li class="tl__i tl__i--hot"><span class="tl__y">1935–1940</span><p>«Реквием»: аресты сына и Пунина, семнадцать месяцев очередей у «Крестов».</p></li>
+            <li class="tl__i"><span class="tl__y">1946</span><p>Постановление Жданова: исключена из Союза писателей.</p></li>
+            <li class="tl__i"><span class="tl__y">1966</span><p>Умерла 5 марта в Домодедове, под Москвой.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 3 · РЕКВИЕМ · СЮЖЕТ ═════════ -->
+    <section class="slide slide--story" id="s3" data-world="req" data-name="«Реквием» · Сюжет" data-section="Реквием" aria-label="Слайд 3: Сюжет «Реквиема»">
+      <div class="wrap story-grid">
+        <figure class="scene scene--gate" data-scene data-particles="snow" data-parallax>
+          <div class="scene__bg"><img src="./img/scene-gate.webp" alt="Очередь женщин с узелками передач у ворот тюрьмы «Кресты» зимой"></div>
+          <span class="sticker sticker--tl" data-float>Ленинград · «Кресты»</span>
+          <span class="tag tag--br">17 месяцев в очереди</span>
+          <canvas class="scene__fx" aria-hidden="true"></canvas>
+          <div class="scene__vig" aria-hidden="true"></div>
+        </figure>
+
+        <div class="story-col">
+          <header class="s-head" data-in>
+            <div class="s-kicker"><span class="s-work">Реквием</span><span class="s-no">02</span><span class="s-of">/ 06</span><span class="s-label">Сюжет</span></div>
+            <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </header>
+          <h2 class="s-title s-title--h" data-in>Пять кругов горя</h2>
+          <p class="lead lead--tight" data-in>Сюжета в привычном смысле у поэмы нет: движение идёт по кругам. Вот что происходит в тексте и вокруг него.</p>
+
+          <div class="caro" data-caro>
+            <div class="caro__view">
+              <article class="caro__item beat" data-label="1935">
+                <div class="beat__meta"><span class="beat__no">01</span><span class="chip">октябрь 1935</span></div>
+                <h3 class="beat__title">Арест и прошение</h3>
+                <p class="beat__text">24 октября 1935 года арестованы Николай Пунин и сын Ахматовой Лев. Она пишет прошение Сталину, и 4 ноября обоих освобождают. До нового ареста остаётся больше двух лет.</p>
+              </article>
+              <article class="caro__item beat" data-label="1938">
+                <div class="beat__meta"><span class="beat__no">02</span><span class="chip">1938</span></div>
+                <h3 class="beat__title">Семнадцать месяцев у «Крестов»</h3>
+                <p class="beat__text">В марте 1938-го Льва арестовывают снова. Почти полтора года мать стоит в тюремной очереди с передачами. Главы поэмы она пишет в очередях и по памяти, а после чтения близким сжигает написанное.</p>
+              </article>
+              <article class="caro__item beat" data-label="1957">
+                <div class="beat__meta"><span class="beat__no">03</span><span class="chip">«Вместо предисловия» · 1957</span></div>
+                <h3 class="beat__title">Вопрос из толпы</h3>
+                <p class="beat__text">Женщина с голубыми глазами узнаёт поэтессу в очереди и спрашивает: «А это вы можете описать?» Ответом становится вся поэма: личное горе превращается в голос очереди.</p>
+              </article>
+              <article class="caro__item beat" data-label="Главы">
+                <div class="beat__meta"><span class="beat__no">04</span><span class="chip">главы 1–10</span></div>
+                <h3 class="beat__title">Круги горя</h3>
+                <p class="beat__text">Первые главы звучат голосами матерей: стрелецких жён, шекспировской героини, самой Ахматовой из 1910-х. Дальше идут «Уводили тебя на рассвете…», крик «Семнадцать месяцев кричу…», приговор и безумие, которое «крылом души накрыло половину».</p>
+              </article>
+              <article class="caro__item beat" data-label="Финал">
+                <div class="beat__meta"><span class="beat__no">05</span><span class="chip">«Распятие» · эпилог</span></div>
+                <h3 class="beat__title">Молчание Матери и памятник</h3>
+                <p class="beat__text">В «Распятии» Магдалина плачет, ученик каменеет, Мать молчит. В эпилоге звучит «стомиллионный народ», а памятник поэтесса просит поставить у тюремной стены, где она «стояла… триста часов».</p>
+              </article>
+            </div>
+            <div class="caro__nav">
+              <div class="caro__pills" aria-hidden="true"></div>
+              <div class="caro__ctrl">
+                <span class="caro__num"><b data-cnum>01</b> / <span data-ctot>05</span></span>
+                <button class="caro__btn" data-cprev aria-label="Предыдущая глава"><svg class="ic"><use href="#i-back"/></svg></button>
+                <button class="caro__btn caro__btn--fill" data-cnext aria-label="Следующая глава"><svg class="ic"><use href="#i-arr"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 4 · РЕКВИЕМ · ТЕМА ═════════ -->
+    <section class="slide slide--theme" id="s4" data-world="req" data-name="«Реквием» · Тема" data-section="Реквием" aria-label="Слайд 4: Тема «Реквиема»">
+      <div class="ghost s-ghost s-ghost--r" aria-hidden="true">Память</div>
+      <div class="wrap theme-grid">
+        <div class="theme-col">
+          <header class="s-head" data-in>
+            <div class="s-kicker"><span class="s-work">Реквием</span><span class="s-no">03</span><span class="s-of">/ 06</span><span class="s-label">Тема</span></div>
+            <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </header>
+          <h2 class="s-title s-title--h" data-in>Горе, ставшее голосом народа</h2>
+          <p class="lead" data-in>«Реквием» устроен как заупокойная служба, только молятся в ней по живым. Плач по сыну вырастает в плач по целому народу.</p>
+          <div class="cards2" data-in>
+            <article class="card">
+              <span class="card__no">01</span>
+              <h3 class="card__t">Память как сопротивление</h3>
+              <p class="card__x">В 1930-е о лагерях молчали. Поэма возвращает голос тем, кого стёрли из жизни и из разговора.</p>
+            </article>
+            <article class="card">
+              <span class="card__no">02</span>
+              <h3 class="card__t">Материнское горе</h3>
+              <p class="card__x">«Муж в могиле, сын в тюрьме»: частная беда становится мерой эпохи.</p>
+            </article>
+            <article class="card">
+              <span class="card__no">03</span>
+              <h3 class="card__t">Поэт и народ</h3>
+              <p class="card__x">В эпиграфе 1961 года поэтесса говорит от лица всех, кто стоял в очередях: «Я была тогда с моим народом…»</p>
+            </article>
+            <article class="card">
+              <span class="card__no">04</span>
+              <h3 class="card__t">Женщины в очередях</h3>
+              <p class="card__x">В поэме звучит не один голос, а хор: стрелецкие жёнки, героиня Шекспира, подруги, сама Ахматова.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="icon-scene" data-icon-scene aria-label="Крест как символ «Распятия»">
+          <div class="icon-scene__rays" aria-hidden="true"></div>
+          <div class="icon-scene__disc" aria-hidden="true"></div>
+          <div class="icon-scene__orbit orbit" aria-hidden="true"></div>
+          <div class="icon-scene__orbit icon-scene__orbit--2 orbit" aria-hidden="true"></div>
+          <div class="icon-scene__inner">
+            <div class="icon-scene__halo" aria-hidden="true"></div>
+            <img class="icon-scene__img" src="./img/cut/cross.webp" alt="Православный трёхчастный крест с табличкой ІНЦІ" data-cross>
+          </div>
+          <canvas class="icon-scene__fx" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 5 · РЕКВИЕМ · КОМПОЗИЦИЯ И СРЕДСТВА ═════════ -->
+    <section class="slide slide--craft" id="s5" data-world="req" data-name="«Реквием» · Композиция и средства" data-section="Реквием" aria-label="Слайд 5: Композиция и средства «Реквиема»">
+      <div class="wrap craft-grid">
+        <div class="craft-left">
+          <header class="s-head" data-in>
+            <div class="s-kicker"><span class="s-work">Реквием</span><span class="s-no">04</span><span class="s-of">/ 06</span><span class="s-label">Композиция и средства</span></div>
+            <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </header>
+          <h2 class="s-title s-title--h" data-in>Как сделан «Реквием»</h2>
+
+          <div class="map" data-in>
+            <div class="map__cap"><span class="pill pill--fill pill--sm">Карта поэмы</span><span class="hand map__hand">Распятие — смысловой центр</span></div>
+            <ol class="map__list">
+              <li class="map__n"><span class="map__dot"></span><div><b>Эпиграф</b><span>1961</span><p>«Нет, и не под чуждым небосводом…»</p></div></li>
+              <li class="map__n"><span class="map__dot"></span><div><b>Вместо предисловия</b><span>1957</span><p>Женщина с голубыми глазами и её вопрос.</p></div></li>
+              <li class="map__n"><span class="map__dot"></span><div><b>Посвящение · Вступление</b><span></span><p>Город, в который «зачем-то» возвращаются, и первые голоса очереди.</p></div></li>
+              <li class="map__n"><span class="map__dot"></span><div><b>Главы 1–10</b><span></span><p>Приговор, ожидание, отчаяние, безумие.</p></div></li>
+              <li class="map__n map__n--key"><span class="map__dot"></span><div><b>Распятие</b><span>глава X</span><p>Голгофа. Мать молчит, Магдалина плачет.</p></div></li>
+              <li class="map__n"><span class="map__dot"></span><div><b>Эпилог</b><span></span><p>«Стомиллионный народ» и памятник у тюремной стены.</p></div></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="craft-right">
+          <div class="tabs" data-tabs data-in>
+            <div class="tabs__cap"><span class="pill pill--line pill--sm">Средства выразительности</span></div>
+            <div class="tabs__bar" role="tablist" aria-label="Средства выразительности «Реквиема»">
+              <button class="tabs__btn is-on" role="tab" aria-selected="true">Метафора</button>
+              <button class="tabs__btn" role="tab" aria-selected="false">Антитеза</button>
+              <button class="tabs__btn" role="tab" aria-selected="false">Анафора</button>
+              <button class="tabs__btn" role="tab" aria-selected="false">Аллюзия</button>
+              <button class="tabs__btn" role="tab" aria-selected="false">Символ</button>
+            </div>
+            <div class="tabs__view">
+              <article class="tabs__item is-on">
+                <div class="tabs__term">Метафора</div>
+                <blockquote class="tabs__quote">«И упало каменное слово<br>На мою ещё живую грудь»</blockquote>
+                <p class="tabs__why">Приговор следователя сравнивается с камнем. Обычное слово становится физически тяжёлым.</p>
+              </article>
+              <article class="tabs__item">
+                <div class="tabs__term">Антитеза</div>
+                <blockquote class="tabs__quote">«Муж в могиле, сын в тюрьме»</blockquote>
+                <p class="tabs__why">Смерть и неволя сталкиваются в одной строке. Дальше контраст ширится до «безвинной Руси» под «кровавыми сапогами».</p>
+              </article>
+              <article class="tabs__item">
+                <div class="tabs__term">Анафора и градация</div>
+                <blockquote class="tabs__quote">«Надо память до конца убить,<br>Надо, чтоб душа окаменела,<br>Надо снова научиться жить»</blockquote>
+                <p class="tabs__why">Тройное «надо» поднимает от убийства памяти к попытке жить. Повтор и нарастание передают отчаяние.</p>
+              </article>
+              <article class="tabs__item">
+                <div class="tabs__term">Библейская аллюзия</div>
+                <blockquote class="tabs__quote">«Магдалина билась и рыдала,<br>Ученик любимый каменел…»</blockquote>
+                <p class="tabs__why">Сцена Голгофы переносит горе 1938 года в вечный масштаб. Крест и Мать соединяют Евангелие с очередью у тюрьмы.</p>
+              </article>
+              <article class="tabs__item">
+                <div class="tabs__term">Символ и звукопись</div>
+                <blockquote class="tabs__quote">«Звезды смерти стояли над нами…<br>И под шинами чёрных марусь»</blockquote>
+                <p class="tabs__why">«Чёрные маруси» и густые согласные передают грохот арестов, а «звезды смерти» превращают кремлёвские звёзды в знак казни.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 6 · РЕКВИЕМ · ГЕРОИ ═════════ -->
+    <section class="slide slide--heroes" id="s6" data-world="req" data-name="«Реквием» · Герои" data-section="Реквием" aria-label="Слайд 6: Герои «Реквиема»">
+      <div class="ghost s-ghost" aria-hidden="true">Голоса</div>
+      <div class="wrap heroes-wrap">
+        <header class="s-head" data-in>
+          <div class="s-kicker"><span class="s-work">Реквием</span><span class="s-no">05</span><span class="s-of">/ 06</span><span class="s-label">Герои и характеры</span></div>
+          <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </header>
+        <h2 class="s-title s-title--h" data-in>Кто говорит в поэме</h2>
+        <p class="lead lead--tight" data-in>У «Реквиема» нет романа с героями. Вместо них — голоса: мать, сын, женщины из очереди и евангельские фигуры.</p>
+
+        <div class="caro caro--big" data-caro data-in>
+          <div class="caro__pills"></div>
+          <div class="caro__view">
+            <article class="caro__item hero" data-label="Героиня">
+              <span class="hero__no" aria-hidden="true">01</span>
+              <div class="hero__body">
+                <span class="chip">Мать и поэт</span>
+                <h3 class="hero__name">Лирическая героиня</h3>
+                <p class="hero__text">Говорит от первого лица. Пока сын в тюрьме, она стоит в очереди, а её голос вырастает до голоса всех матерей: «Я молюсь не о себе одной».</p>
+                <blockquote class="hero__quote">«Семнадцать месяцев кричу, / Зову тебя домой…»</blockquote>
+              </div>
+            </article>
+            <article class="caro__item hero" data-label="Сын">
+              <span class="hero__no" aria-hidden="true">02</span>
+              <div class="hero__body">
+                <span class="chip">Лев Гумилёв</span>
+                <h3 class="hero__name">Сын</h3>
+                <p class="hero__text">«Ты сын и ужас мой». Ради него мать пишет прошение Сталину и семнадцать месяцев стоит у «Крестов».</p>
+                <blockquote class="hero__quote">«Ты сын и ужас мой»</blockquote>
+              </div>
+            </article>
+            <article class="caro__item hero" data-label="Муж">
+              <span class="hero__no" aria-hidden="true">03</span>
+              <div class="hero__body">
+                <span class="chip">«Муж в могиле»</span>
+                <h3 class="hero__name">Муж</h3>
+                <p class="hero__text">Николай Гумилёв расстрелян в 1921-м, второй муж Николай Пунин и сын сидят. «Уводили тебя на рассвете…» — о ночном аресте близкого человека.</p>
+                <blockquote class="hero__quote">«Буду я, как стрелецкие женки, / Под кремлёвскими башнями выть»</blockquote>
+              </div>
+            </article>
+            <article class="caro__item hero" data-label="Незнакомка">
+              <span class="hero__no" aria-hidden="true">04</span>
+              <div class="hero__body">
+                <span class="chip">Из очереди</span>
+                <h3 class="hero__name">Женщина с голубыми глазами</h3>
+                <p class="hero__text">Спрашивает поэтессу: «А это вы можете описать?» Её вопрос становится толчком к поэме.</p>
+                <blockquote class="hero__quote">«А это вы можете описать?»</blockquote>
+              </div>
+            </article>
+            <article class="caro__item hero" data-label="Магдалина">
+              <span class="hero__no" aria-hidden="true">05</span>
+              <div class="hero__body">
+                <span class="chip">«Распятие»</span>
+                <h3 class="hero__name">Магдалина</h3>
+                <p class="hero__text">«Магдалина билась и рыдала». Её открытое горе — то, что доступно обычному человеку.</p>
+                <blockquote class="hero__quote">«Магдалина билась и рыдала»</blockquote>
+              </div>
+            </article>
+            <article class="caro__item hero" data-label="Мать">
+              <span class="hero__no" aria-hidden="true">06</span>
+              <div class="hero__body">
+                <span class="chip">Богородица</span>
+                <h3 class="hero__name">Мать</h3>
+                <p class="hero__text">Стоит у креста молча: «Так никто взглянуть и не посмел». В ней сливаются Богородица, Ахматова и всякая мать.</p>
+                <blockquote class="hero__quote">«А туда, где молча Мать стояла, / Так никто взглянуть и не посмел»</blockquote>
+              </div>
+            </article>
+            <article class="caro__item hero" data-label="Народ">
+              <span class="hero__no" aria-hidden="true">07</span>
+              <div class="hero__body">
+                <span class="chip">Хор</span>
+                <h3 class="hero__name">Народ</h3>
+                <p class="hero__text">Стрелецкие жёнки у кремлёвских башен, «стомиллионный народ» эпилога и женщины, с которыми поэтесса стояла в очереди.</p>
+                <blockquote class="hero__quote">«И я молюсь не о себе одной»</blockquote>
+              </div>
+            </article>
+          </div>
+          <div class="caro__nav">
+            <div class="caro__ctrl">
+              <span class="caro__num"><b data-cnum>01</b> / <span data-ctot>07</span></span>
+              <button class="caro__btn" data-cprev aria-label="Предыдущий герой"><svg class="ic"><use href="#i-back"/></svg></button>
+              <button class="caro__btn caro__btn--fill" data-cnext aria-label="Следующий герой"><svg class="ic"><use href="#i-arr"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 7 · РЕКВИЕМ · РАСПЯТИЕ И ФАКТЫ ═════════ -->
+    <section class="slide slide--crux" id="s7" data-world="req" data-name="«Реквием» · «Распятие» и факты" data-section="Реквием" aria-label="Слайд 7: «Распятие» и факты о поэме">
+      <img class="wm-cross" src="./img/cut/cross.webp" alt="" aria-hidden="true">
+      <div class="wrap crux-grid">
+        <div class="crux-left">
+          <header class="s-head" data-in>
+            <div class="s-kicker"><span class="s-work">Реквием</span><span class="s-no">06</span><span class="s-of">/ 06</span><span class="s-label">Заключение и факты</span></div>
+            <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </header>
+          <h2 class="s-title s-title--h" data-in><svg class="ic ic-ortho" aria-hidden="true"><use href="#i-ortho"/></svg>Почему в центре «Распятие»</h2>
+          <p class="lead" data-in>Десятая глава поэмы названа «Распятием». Перед ней стоит строка из песнопения Великой субботы: «Не рыдай Мене, Мати, во гробе зрящи…» Это обращение Христа к Богородице: не плачь обо мне, Мать, видя меня во гробе.</p>
+          <p class="body-copy" data-in>Дальше Голгофа: Магдалина рыдает, любимый ученик каменеет, Мать стоит молча. Евангельский сюжет соединяет Богородицу и мать из очереди, вечность и 1938 год. После «Распятия» боль поэмы переходит в память: в эпилоге появляются «стомиллионный народ» и памятник у тюремной стены.</p>
+          <blockquote class="quote-big" data-in>
+            <p>Магдалина билась и рыдала,<br>Ученик любимый каменел,<br>А туда, где молча Мать стояла,<br>Так никто взглянуть и не посмел.</p>
+            <cite>«Распятие», глава X</cite>
+          </blockquote>
+        </div>
+
+        <div class="crux-right">
+          <div class="facts" data-in>
+            <article class="fact">
+              <span class="fact__no">01</span>
+              <h3 class="fact__t">Рукописи сжигались</h3>
+              <p>Ахматова читала главы близким, в том числе Лидии Чуковской, и тут же сжигала листы. Текст жил в памяти и в записях друзей.</p>
+            </article>
+            <article class="fact">
+              <span class="fact__no">02</span>
+              <h3 class="fact__t">Мюнхен, 1963</h3>
+              <p>Впервые поэму напечатали в Мюнхене, без ведома автора. В СССР она вышла только в 1987 году, в журналах «Октябрь» и «Нева».</p>
+            </article>
+            <article class="fact">
+              <span class="fact__no">03</span>
+              <h3 class="fact__t">Памятник у стены</h3>
+              <p>В эпилоге Ахматова просит поставить памятник у тюремной стены, где она «стояла… триста часов».</p>
+            </article>
+            <article class="fact">
+              <span class="fact__no">04</span>
+              <h3 class="fact__t">Музыка</h3>
+              <p>«Реквием» положили на музыку Борис Тищенко (1966), Джон Тавенер (1980) и Владимир Дашкевич (1989).</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 8 · ДЕТИ АРБАТА · БИОГРАФИЯ ═════════ -->
+    <section class="slide slide--bio slide--bio-arb" id="s8" data-world="arb" data-name="Рыбаков · Биография" data-section="Дети Арбата" aria-label="Слайд 8: Рыбаков, биография">
+      <div class="ghost s-ghost" aria-hidden="true">Рыбаков</div>
+      <div class="wrap bio-grid">
+        <figure class="scene scene--portrait scene--study" data-scene data-particles="dust" data-parallax>
+          <div class="scene__bg"><img src="./img/bg-study.webp" alt="Светлый кабинет писателя: окно, пустая рамка, книжный шкаф"></div>
+          <div class="scene__beam" aria-hidden="true"></div>
+          <div class="scene__cutwrap" style="--cut-h:94%; left:52%; aspect-ratio:643/736;">
+            <img class="scene__cut" src="./img/cut/rybakov.webp" alt="Анатолий Рыбаков за столом с рукописью, пером и чернильницей">
+          </div>
+          <span class="sticker sticker--tl" data-float>Настоящая фамилия · Аронов</span>
+          <span class="tag tag--br">Москва · Арбат · с 1919 года</span>
+          <canvas class="scene__fx" aria-hidden="true"></canvas>
+          <div class="scene__vig" aria-hidden="true"></div>
+        </figure>
+
+        <div class="bio-col">
+          <header class="s-head" data-in>
+            <div class="s-kicker"><span class="s-work">Дети Арбата</span><span class="s-no">01</span><span class="s-of">/ 06</span><span class="s-label">Биография</span></div>
+            <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </header>
+          <h2 class="s-title" data-in><span class="s-title__name">Анатолий Рыбаков</span><span class="s-title__years">1911 — 1998</span></h2>
+          <p class="lead" data-in>Арбатский мальчишка, ссыльный, фронтовик и автор «Кортика». Роман о своём поколении он закончил в 1982-м, а увидел напечатанным только в 1987-м.</p>
+          <ol class="tl" data-in>
+            <li class="tl__i"><span class="tl__y">1911</span><p>Родился в Черниговской губернии в семье инженера. Настоящая фамилия — Аронов.</p></li>
+            <li class="tl__i"><span class="tl__y">1919</span><p>Семья переезжает в Москву, на Арбат. Здесь пройдут его школьные годы.</p></li>
+            <li class="tl__i tl__i--hot"><span class="tl__y">1933</span><p>Исключён из МИИТ, арестован, приговорён к трём годам ссылки по статье 58-10.</p></li>
+            <li class="tl__i"><span class="tl__y">1941–1945</span><p>Война: автомобильные части, гвардии инженер-майор.</p></li>
+            <li class="tl__i"><span class="tl__y">1948–1956</span><p>«Кортик», затем «Бронзовая птица» — книги, на которых выросло не одно поколение.</p></li>
+            <li class="tl__i"><span class="tl__y">1960</span><p>Полностью реабилитирован.</p></li>
+            <li class="tl__i"><span class="tl__y">1987</span><p>«Дети Арбата» выходят в «Дружбе народов».</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 9 · ДЕТИ АРБАТА · СЮЖЕТ ═════════ -->
+    <section class="slide slide--story slide--story-arb" id="s9" data-world="arb" data-name="«Дети Арбата» · Сюжет" data-section="Дети Арбата" aria-label="Слайд 9: Сюжет «Детей Арбата»">
+      <div class="wrap story-grid">
+        <figure class="scene scene--street" data-scene data-particles="leaves" data-parallax>
+          <div class="scene__bg"><img src="./img/arb-street.webp" alt="Тёплый московский переулок 1930-х годов: дома, мостовая, деревья"></div>
+          <div class="scene__beam scene__beam--sun" aria-hidden="true"></div>
+          <img class="scene__branch scene__branch--a" src="./img/cut/leaves.webp" alt="" aria-hidden="true" data-rustle>
+          <img class="scene__branch scene__branch--b" src="./img/cut/leaves.webp" alt="" aria-hidden="true" data-rustle>
+          <span class="sticker sticker--tl" data-float>Москва · Арбат · 1933</span>
+          <span class="tag tag--br">Никольский и Денежный переулки</span>
+          <canvas class="scene__fx" aria-hidden="true"></canvas>
+          <div class="scene__vig" aria-hidden="true"></div>
+        </figure>
+
+        <div class="story-col">
+          <header class="s-head" data-in>
+            <div class="s-kicker"><span class="s-work">Дети Арбата</span><span class="s-no">02</span><span class="s-of">/ 06</span><span class="s-label">Сюжет</span></div>
+            <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </header>
+          <h2 class="s-title s-title--h" data-in>Сюжет: Арбат, 1933</h2>
+          <p class="lead lead--tight" data-in>Первая книга цикла умещается в один год, с 1933-го по 1 декабря 1934-го. Вот главные развилки.</p>
+
+          <div class="caro" data-caro>
+            <div class="caro__view">
+              <article class="caro__item beat" data-label="Стенгазета">
+                <div class="beat__meta"><span class="beat__no">01</span><span class="chip">1933 · институт</span></div>
+                <h3 class="beat__title">Стенгазета</h3>
+                <p class="beat__text">Саша Панкратов, секретарь комсомольской ячейки, выпускает стенгазету с эпиграммами. Начальство видит «враждебную вылазку»: исключение из института и комсомола. ЦКК восстанавливает его, но ночью за ним приходят.</p>
+              </article>
+              <article class="caro__item beat" data-label="Дьяков">
+                <div class="beat__meta"><span class="beat__no">02</span><span class="chip">Бутырская тюрьма</span></div>
+                <h3 class="beat__title">Следователь Дьяков</h3>
+                <p class="beat__text">Саша не понимает, в чём виноват, и догадывается: дело не в стенгазете, а в дяде, влиятельном наркоме Марке Рязанове. Дьяков добивается признания. Березин, заместитель Ягоды, уже знает, что Саша невиновен.</p>
+              </article>
+              <article class="caro__item beat" data-label="Ссылка">
+                <div class="beat__meta"><span class="beat__no">03</span><span class="chip">ссылка · Ангара</span></div>
+                <h3 class="beat__title">Село Мозгова</h3>
+                <p class="beat__text">Этап, Богучаны, деревня в 12 километрах от Кежмы. Саша чинит колхозный сепаратор, тот ломается, и его обвиняют во вредительстве. Учительница Нурзида предлагает фиктивный брак ради чистого паспорта. Он отказывается.</p>
+              </article>
+              <article class="caro__item beat" data-label="Варя">
+                <div class="beat__meta"><span class="beat__no">04</span><span class="chip">Арбат · Варя</span></div>
+                <h3 class="beat__title">Рестораны и Крым</h3>
+                <p class="beat__text">Младшая сестра Нины попадает в компанию красавицы Вики Марасевич: «Метрополь», «Савой», бильярдист Костя, поездка в Крым. Узнав, что Костя женат и может проиграть всё, Варя уходит и становится чертёжницей в бюро гостиницы «Москва».</p>
+              </article>
+              <article class="caro__item beat" data-label="Друзья">
+                <div class="beat__meta"><span class="beat__no">05</span><span class="chip">Арбат · друзья</span></div>
+                <h3 class="beat__title">Свои и чужие</h3>
+                <p class="beat__text">Лена Будягина, дочь дипломата. Нина, учительница. Максим Костин, курсант пехотного училища. Вадим Марасевич метит в критики. Юра Шарок, который презирает политику, поступает в ленинградский аппарат НКВД.</p>
+              </article>
+              <article class="caro__item beat" data-label="Финал">
+                <div class="beat__meta"><span class="beat__no">06</span><span class="chip">1 декабря 1934</span></div>
+                <h3 class="beat__title">Убийство Кирова</h3>
+                <p class="beat__text">Варя добавляет приписку в письме Саше, и он впервые за долгое время чувствует, что его ждут. А потом приходит новость: в Ленинграде убит Сергей Киров. Березин понимает, что Сталин получил повод для большой чистки.</p>
+              </article>
+            </div>
+            <div class="caro__nav">
+              <div class="caro__pills" aria-hidden="true"></div>
+              <div class="caro__ctrl">
+                <span class="caro__num"><b data-cnum>01</b> / <span data-ctot>06</span></span>
+                <button class="caro__btn" data-cprev aria-label="Предыдущая глава"><svg class="ic"><use href="#i-back"/></svg></button>
+                <button class="caro__btn caro__btn--fill" data-cnext aria-label="Следующая глава"><svg class="ic"><use href="#i-arr"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <p class="note" data-in>Продолжения: «Страх» (1990) и «Прах и пепел» (1994).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 10 · ДЕТИ АРБАТА · ТЕМА ═════════ -->
+    <section class="slide slide--theme slide--theme-arb" id="s10" data-world="arb" data-name="«Дети Арбата» · Тема" data-section="Дети Арбата" aria-label="Слайд 10: Тема «Детей Арбата»">
+      <div class="ghost s-ghost s-ghost--r" aria-hidden="true">Вера</div>
+      <div class="wrap theme-grid theme-grid--mirror">
+        <div class="theme-col">
+          <header class="s-head" data-in>
+            <div class="s-kicker"><span class="s-work">Дети Арбата</span><span class="s-no">03</span><span class="s-of">/ 06</span><span class="s-label">Тема</span></div>
+            <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </header>
+          <h2 class="s-title s-title--h" data-in>Судьба поколения, которое верило</h2>
+          <p class="lead" data-in>Рыбаков писал не про лагеря, а про то, как человек попадает в жернова. В центре романа поколение, которое верило в революцию и на себе узнало её цену.</p>
+          <div class="cards2" data-in>
+            <article class="card card--arb">
+              <span class="card__no">01</span>
+              <h3 class="card__t">Дети революции</h3>
+              <p class="card__x">Саша, Варя, Лена, Нина выросли при советской власти и искренне верили в неё. Роман спрашивает, что с ними сделала эта вера.</p>
+            </article>
+            <article class="card card--arb">
+              <span class="card__no">02</span>
+              <h3 class="card__t">Человек и система</h3>
+              <p class="card__x">Арест за стенгазету, ссылка за сломанный сепаратор. Вина придумывается, приговор задан заранее.</p>
+            </article>
+            <article class="card card--arb">
+              <span class="card__no">03</span>
+              <h3 class="card__t">Сталин как персонаж</h3>
+              <p class="card__x">Он действует за кадром и появляется лично. Его фраза 1918 года: «Смерть решает все проблемы. Нет человека, и нет проблем».</p>
+            </article>
+            <article class="card card--arb">
+              <span class="card__no">04</span>
+              <h3 class="card__t">1 декабря 1934</h3>
+              <p class="card__x">Убийство Кирова становится точкой отсчёта Большого террора. На этом дне обрывается первая книга.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="icon-scene icon-scene--arb" data-icon-scene>
+          <div class="icon-scene__rays icon-scene__rays--red" aria-hidden="true"></div>
+          <div class="icon-scene__disc icon-scene__disc--teal" aria-hidden="true"></div>
+          <div class="icon-scene__orbit orbit" aria-hidden="true"></div>
+          <div class="scene scene--sasha" data-scene data-particles="dust" data-parallax>
+            <div class="scene__bg"><img src="./img/bg-sasha.webp" alt="Светлый конструктивистский фон: красная диагональ, бирюзовые полосы, Кремль, краны, солнце"></div>
+            <div class="scene__cutwrap" style="--cut-h:90%; left:50%; aspect-ratio:724/1250;">
+              <img class="scene__cut" src="./img/cut/sasha.webp" alt="Саша Панкратов в кепке и куртке, со значком и планшетом">
+            </div>
+            <canvas class="scene__fx" aria-hidden="true"></canvas>
+            <div class="scene__vig" aria-hidden="true"></div>
+          </div>
+          <span class="sticker sticker--tl" data-float>Комсомольский секретарь</span>
+          <span class="tag tag--br">Москва · 1933</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 11 · ДЕТИ АРБАТА · КОМПОЗИЦИЯ И СРЕДСТВА ═════════ -->
+    <section class="slide slide--craft slide--craft-arb" id="s11" data-world="arb" data-name="«Дети Арбата» · Композиция и средства" data-section="Дети Арбата" aria-label="Слайд 11: Композиция и средства «Детей Арбата»">
+      <div class="wrap craft-grid">
+        <div class="craft-left">
+          <header class="s-head" data-in>
+            <div class="s-kicker"><span class="s-work">Дети Арбата</span><span class="s-no">04</span><span class="s-of">/ 06</span><span class="s-label">Композиция и средства</span></div>
+            <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </header>
+          <h2 class="s-title s-title--h" data-in>Как сделан роман-хроника</h2>
+
+          <div class="map map--arb" data-in>
+            <div class="map__cap"><span class="pill pill--fill pill--sm">Карта романа</span><span class="hand map__hand">Один год, с 1933 по 1934</span></div>
+            <ol class="map__list">
+              <li class="map__n"><span class="map__dot"></span><div><b>Экспозиция</b><span>1933</span><p>Москва, Арбат. Саша Панкратов, студент и секретарь комсомольской ячейки.</p></div></li>
+              <li class="map__n map__n--key"><span class="map__dot"></span><div><b>Завязка</b><span></span><p>Стенгазета с эпиграммами, исключение, ночной арест.</p></div></li>
+              <li class="map__n"><span class="map__dot"></span><div><b>Четыре линии</b><span></span><p>Саша в ссылке · Варя на Арбате · семья Будягиных и Рязанов · Сталин и НКВД.</p></div></li>
+              <li class="map__n"><span class="map__dot"></span><div><b>Финал</b><span>1 декабря 1934</span><p>Убийство Кирова. Конец первой книги и начало «чёрных времён».</p></div></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="craft-right">
+          <div class="tabs tabs--arb" data-tabs data-in>
+            <div class="tabs__cap"><span class="pill pill--line pill--sm">Средства выразительности</span></div>
+            <div class="tabs__bar" role="tablist" aria-label="Средства выразительности «Детей Арбата»">
+              <button class="tabs__btn is-on" role="tab" aria-selected="true">Антитеза</button>
+              <button class="tabs__btn" role="tab" aria-selected="false">Психологизм</button>
+              <button class="tabs__btn" role="tab" aria-selected="false">Деталь</button>
+              <button class="tabs__btn" role="tab" aria-selected="false">Многоголосие</button>
+              <button class="tabs__btn" role="tab" aria-selected="false">Хроника</button>
+            </div>
+            <div class="tabs__view">
+              <article class="tabs__item is-on">
+                <div class="tabs__term">Антитеза</div>
+                <blockquote class="tabs__quote">«Саша Панкратов × Юра Шарок»<cite>двойники романа</cite></blockquote>
+                <p class="tabs__why">Ровесники с одного Арбата оказываются по разные стороны: честный ссыльный и карьерист из НКВД.</p>
+              </article>
+              <article class="tabs__item">
+                <div class="tabs__term">Психологизм и внутренний монолог</div>
+                <blockquote class="tabs__quote">«Идеей завладели карьеристы»<cite>мысли Саши в ссылке</cite></blockquote>
+                <p class="tabs__why">Автор заглядывает в мысли героя: от растерянности в Бутырке до прозрения в сибирской деревне.</p>
+              </article>
+              <article class="tabs__item">
+                <div class="tabs__term">Художественная деталь</div>
+                <blockquote class="tabs__quote">«Стенгазета · сепаратор · приписка»<cite>три детали, которые двигают сюжет</cite></blockquote>
+                <p class="tabs__why">Стенгазета приводит Сашу в тюрьму, сломанный сепаратор грозит новым сроком, приписка Вари в письме даёт надежду.</p>
+              </article>
+              <article class="tabs__item">
+                <div class="tabs__term">Многоголосие</div>
+                <blockquote class="tabs__quote">«Саша · Варя · Шарок · Сталин»<cite>у каждого своя глава</cite></blockquote>
+                <p class="tabs__why">Рыбаков сменяет оптики: ссылка, рестораны, кабинет НКВД, Кремль. Общую картину читатель складывает сам.</p>
+              </article>
+              <article class="tabs__item">
+                <div class="tabs__term">Историческая хроника</div>
+                <blockquote class="tabs__quote">«1 декабря 1934 года»<cite>точка отсчёта</cite></blockquote>
+                <p class="tabs__why">Сталин, Киров, Орджоникидзе, Ягода действуют рядом с выдуманными героями. Вымысел вписан в точные даты.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 12 · ДЕТИ АРБАТА · ГЕРОИ ═════════ -->
+    <section class="slide slide--heroes slide--heroes-arb" id="s12" data-world="arb" data-name="«Дети Арбата» · Герои" data-section="Дети Арбата" aria-label="Слайд 12: Герои «Детей Арбата»">
+      <div class="ghost s-ghost" aria-hidden="true">Арбат</div>
+      <div class="wrap heroes-wrap">
+        <header class="s-head" data-in>
+          <div class="s-kicker"><span class="s-work">Дети Арбата</span><span class="s-no">05</span><span class="s-of">/ 06</span><span class="s-label">Герои и характеры</span></div>
+          <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </header>
+        <h2 class="s-title s-title--h" data-in>Кто живёт на Арбате</h2>
+        <p class="lead lead--tight" data-in>Семеро героев, у каждого своя правда и своя цена. Рыбаков показывает, как один и тот же год ломает одних и делает других.</p>
+
+        <div class="caro caro--big caro--arb" data-caro data-in>
+          <div class="caro__pills"></div>
+          <div class="caro__view">
+            <article class="caro__item hero" data-label="Саша">
+              <span class="hero__no" aria-hidden="true">01</span>
+              <div class="hero__body">
+                <span class="chip">Студент · ссыльный</span>
+                <h3 class="hero__name">Саша Панкратов</h3>
+                <p class="hero__text">Верит в революцию и в справедливость. Стенгазета, арест, ссылка на Ангару. В ссылке он видит, как идеей начинают распоряжаться карьеристы.</p>
+                <p class="hero__tag">Прозрение приходит в ссылке</p>
+              </div>
+            </article>
+            <article class="caro__item hero" data-label="Варя">
+              <span class="hero__no" aria-hidden="true">02</span>
+              <div class="hero__body">
+                <span class="chip">Младшая сестра Нины</span>
+                <h3 class="hero__name">Варя Иванова</h3>
+                <p class="hero__text">Рестораны, Крым, красавица Вика. Узнав, что Костя женат, уходит от него и устраивается чертёжницей. В финале пишет Саше приписку в письме.</p>
+                <p class="hero__tag">Первая, кто меняется к лучшему</p>
+              </div>
+            </article>
+            <article class="caro__item hero" data-label="Шарок">
+              <span class="hero__no" aria-hidden="true">03</span>
+              <div class="hero__body">
+                <span class="chip">Двойник Саши</span>
+                <h3 class="hero__name">Юра Шарок</h3>
+                <p class="hero__text">Сын портного, юрист, который «ненавидит политику». Через Запорожца попадает в ленинградский аппарат НКВД и делает карьеру на чужих арестах.</p>
+                <p class="hero__tag">Карьера на чужих арестах</p>
+              </div>
+            </article>
+            <article class="caro__item hero" data-label="Вадим">
+              <span class="hero__no" aria-hidden="true">04</span>
+              <div class="hero__body">
+                <span class="chip">Брат Вики</span>
+                <h3 class="hero__name">Вадим Марасевич</h3>
+                <p class="hero__text">Сын врача, метит в критики. В продолжениях становится осведомителем НКВД, и по его доносам арестовывают близких ему людей.</p>
+                <p class="hero__tag">Донос как способ быть нужным</p>
+              </div>
+            </article>
+            <article class="caro__item hero" data-label="Лена">
+              <span class="hero__no" aria-hidden="true">05</span>
+              <div class="hero__body">
+                <span class="chip">Дочь дипломата</span>
+                <h3 class="hero__name">Лена Будягина</h3>
+                <p class="hero__text">Переводчица из обеспеченной семьи. Влюблена в Вадима и позже узнаёт, кем он стал.</p>
+                <p class="hero__tag">Дом, который казался надёжным</p>
+              </div>
+            </article>
+            <article class="caro__item hero" data-label="Нина">
+              <span class="hero__no" aria-hidden="true">06</span>
+              <div class="hero__body">
+                <span class="chip">Учительница</span>
+                <h3 class="hero__name">Нина Иванова</h3>
+                <p class="hero__text">Старшая сестра Вари, учительница. Держит дом, пока Варя живёт в ресторанах, и тревожится за сестру.</p>
+                <p class="hero__tag">Старшая сестра Вари</p>
+              </div>
+            </article>
+            <article class="caro__item hero" data-label="Сталин">
+              <span class="hero__no" aria-hidden="true">07</span>
+              <div class="hero__body">
+                <span class="chip">Вершитель судеб</span>
+                <h3 class="hero__name">Сталин</h3>
+                <p class="hero__text">Появляется редко, но решает всё. В романе его логика звучит коротко: «Нет человека — нет проблем».</p>
+                <p class="hero__tag">Тот, кто остаётся вне кадра</p>
+              </div>
+            </article>
+          </div>
+          <div class="caro__nav">
+            <div class="caro__ctrl">
+              <span class="caro__num"><b data-cnum>01</b> / <span data-ctot>07</span></span>
+              <button class="caro__btn" data-cprev aria-label="Предыдущий герой"><svg class="ic"><use href="#i-back"/></svg></button>
+              <button class="caro__btn caro__btn--fill" data-cnext aria-label="Следующий герой"><svg class="ic"><use href="#i-arr"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 13 · ДЕТИ АРБАТА · ЗАКЛЮЧЕНИЕ И ФАКТЫ ═════════ -->
+    <section class="slide slide--facts-arb" id="s13" data-world="arb" data-name="«Дети Арбата» · Заключение и факты" data-section="Дети Арбата" aria-label="Слайд 13: Заключение и факты о романе">
+      <div class="ghost s-ghost s-ghost--r" aria-hidden="true">1987</div>
+      <div class="wrap arb-facts-grid">
+        <figure class="scene scene--banner" data-scene data-particles="leaves" data-parallax>
+          <div class="scene__bg"><img src="./img/arb-street.webp" alt="Московский переулок 1930-х: дома, мостовая, деревья"></div>
+          <div class="scene__beam scene__beam--sun" aria-hidden="true"></div>
+          <img class="scene__branch scene__branch--a" src="./img/cut/leaves.webp" alt="" aria-hidden="true" data-rustle>
+          <span class="sticker sticker--tl" data-float>Лидер читательского спроса · 1987</span>
+          <canvas class="scene__fx" aria-hidden="true"></canvas>
+          <div class="scene__vig" aria-hidden="true"></div>
+        </figure>
+
+        <div class="arb-facts-col">
+          <header class="s-head" data-in>
+            <div class="s-kicker"><span class="s-work">Дети Арбата</span><span class="s-no">06</span><span class="s-of">/ 06</span><span class="s-label">Заключение и факты</span></div>
+            <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </header>
+          <h2 class="s-title s-title--h" data-in>Роман, который ждал читателя</h2>
+          <div class="facts facts--rows" data-in>
+            <article class="fact">
+              <span class="fact__no">01</span>
+              <h3 class="fact__t">Двадцать лет ожидания</h3>
+              <p>Первую часть Рыбаков закончил в 1965 году. «Новый мир» и «Октябрь» печатать роман не решились. В 1985-м рукопись попала к Александру Яковлеву, и в 1987-м её опубликовала «Дружба народов».</p>
+            </article>
+            <article class="fact">
+              <span class="fact__no">02</span>
+              <h3 class="fact__t">Сенсация</h3>
+              <p>В 1987 году роман стал лидером читательского спроса в стране. Его перевели на десятки языков и издали в 52 странах.</p>
+            </article>
+            <article class="fact">
+              <span class="fact__no">03</span>
+              <h3 class="fact__t">Споры</h3>
+              <p>Вениамин Каверин и Булат Окуджава хвалили роман за достоверность. Иосиф Бродский публично назвал трилогию «макулатурой».</p>
+            </article>
+            <article class="fact">
+              <span class="fact__no">04</span>
+              <h3 class="fact__t">Продолжение и экран</h3>
+              <p>«Страх» (1990) и «Прах и пепел» (1994) доводят судьбы героев до конца. В 2004-м Андрей Эшпай снял сериал: Евгений Цыганов — Саша, Чулпан Хаматова — Варя, Максим Суханов — Сталин.</p>
+            </article>
+            <article class="fact">
+              <span class="fact__no">05</span>
+              <h3 class="fact__t">Дом на Арбате</h3>
+              <p>Прототип арбатского дома — доходный дом на углу Никольского и Денежного переулков, где прошла юность автора.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 14 · ИТОГ ═════════ -->
+    <section class="slide slide--finale" id="s14" data-world="mix" data-name="Итог · Два голоса" data-section="Итог" aria-label="Слайд 14: Итог, сравнение двух произведений">
+      <div class="f-bg" aria-hidden="true">
+        <div class="f-split f-split--l"></div>
+        <div class="f-split f-split--r"></div>
+        <div class="f-orbit orbit"></div>
+        <div class="ghost f-ghost" aria-hidden="true">1930-е</div>
+      </div>
+      <div class="wrap finale-wrap">
+        <header class="s-head s-head--center" data-in>
+          <div class="s-kicker"><span class="s-no">14</span><span class="s-of">/ 14</span><span class="s-label">Итог</span></div>
+        </header>
+        <h2 class="s-title s-title--h f-title" data-in>Одна эпоха, два взгляда</h2>
+
+        <div class="f-panels" data-in>
+          <article class="f-panel f-panel--req">
+            <div class="f-panel__head"><span class="chip">Поэма</span><h3>«Реквием»</h3><span class="f-panel__meta">Анна Ахматова · 1935–1940</span></div>
+            <dl class="f-rows">
+              <div><dt>Жанр</dt><dd>поэма-плач, лироэпос</dd></div>
+              <div><dt>Написано</dt><dd>1935–1940, «в стол»</dd></div>
+              <div><dt>Опубликовано</dt><dd>Мюнхен, 1963 · СССР, 1987</dd></div>
+              <div><dt>Герой</dt><dd>мать и её сын</dd></div>
+              <div><dt>В центре</dt><dd>Распятие и крест</dd></div>
+              <div><dt>Язык</dt><dd>библейские образы, рефрен, анафора</dd></div>
+            </dl>
+          </article>
+          <article class="f-panel f-panel--arb">
+            <div class="f-panel__head"><span class="chip">Роман</span><h3>«Дети Арбата»</h3><span class="f-panel__meta">Анатолий Рыбаков · 1965–1982</span></div>
+            <dl class="f-rows">
+              <div><dt>Жанр</dt><dd>роман-хроника</dd></div>
+              <div><dt>Написано</dt><dd>1965–1982, «в стол»</dd></div>
+              <div><dt>Опубликовано</dt><dd>«Дружба народов», 1987</dd></div>
+              <div><dt>Герой</dt><dd>поколение Арбата</dd></div>
+              <div><dt>В центре</dt><dd>убийство Кирова, 1 декабря 1934</dd></div>
+              <div><dt>Язык</dt><dd>многоголосие, психологизм, антитеза</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="f-common" data-in>
+          <span class="f-common__cap">Общее</span>
+          <span class="chip chip--ink">одна эпоха: 1930-е</span>
+          <span class="chip chip--ink">память как сопротивление</span>
+          <span class="chip chip--ink">личная судьба и есть история страны</span>
+          <span class="chip chip--ink">свидетельство очевидца</span>
+        </div>
+
+        <div class="f-bottom" data-in>
+          <blockquote class="f-quote">
+            <p>«Я была тогда с моим народом,<br>Там, где мой народ, к несчастью, был».</p>
+            <cite>«Реквием», эпиграф 1961 года</cite>
+          </blockquote>
+          <button class="btn-restart" data-goto="1"><svg class="ic"><use href="#i-back"/></svg>В начало</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ───────────── WIPE (переходы) ───────────── -->
+  <div class="wipe" id="wipe" aria-hidden="true">
+    <div class="wipe__cell wipe__cell--a"></div>
+    <div class="wipe__cell wipe__cell--b"></div>
+    <div class="wipe__cell wipe__cell--c"></div>
+  </div>
+
+  <!-- ───────────── HUD ───────────── -->
+  <footer class="hud" id="hud">
+    <div class="hud__box">
+      <button class="hud__btn" id="prevBtn" aria-label="Предыдущий слайд"><svg class="ic"><use href="#i-back"/></svg></button>
+      <div class="hud__mid">
+        <div class="hud__meta">
+          <span class="hud__sec" id="hudSection">Вступление</span>
+          <span class="hud__name" id="hudName">Титул</span>
+        </div>
+        <div class="hud__ticks" id="ticks" aria-hidden="true"></div>
+      </div>
+      <div class="hud__count" aria-live="polite"><b id="curNum">01</b><span>/</span><span id="totNum">14</span></div>
+      <button class="hud__btn hud__btn--fill" id="nextBtn" aria-label="Следующий слайд"><svg class="ic"><use href="#i-arr"/></svg></button>
+    </div>
+  </footer>
+
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__ring"></div>
+    <div class="cursor__dot"></div>
+  </div>
+
+</body>
+</html>
